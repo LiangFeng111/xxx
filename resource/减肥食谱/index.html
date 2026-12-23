@@ -1,271 +1,736 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>减脂餐食物大全</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-         background: #f4f8f5; color: #1b2a24; line-height: 1.6; }
-  header { background: linear-gradient(135deg,#2d6a4f,#40916c); color:#fff; padding:36px 0 46px; }
-  header h1 { font-size: 28px; }
-  header p { opacity:.88; margin-top:8px; font-size:14px; }
-  .wrap { max-width:1180px; margin:0 auto; padding:0 16px; }
-  .toolbar { background:#fff; border-radius:16px; padding:18px;
-             box-shadow:0 4px 16px rgba(45,106,79,.08); margin-top:-28px; }
-  .search { width:100%; padding:13px 16px; border:1px solid #dbe6e0; border-radius:11px;
-            font-size:15px; outline:none; background:#fbfdfc; }
-  .search:focus { border-color:#40916c; background:#fff; box-shadow:0 0 0 3px rgba(64,145,108,.14); }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-  .chip { display:inline-flex; align-items:center; gap:6px; padding:6px 13px;
-          border-radius:999px; border:1px solid #dbe6e0; background:#fff;
-          cursor:pointer; font-size:13px; color:#3c4f47; transition:.18s; user-select:none; }
-  .chip:hover { border-color:#40916c; transform:translateY(-1px); }
-  .chip.active { background:#2d6a4f; color:#fff; border-color:#2d6a4f; }
-  .chip .dot { width:8px; height:8px; border-radius:50%; }
-  .chip .chip-count { font-size:11px; opacity:.7; }
-  .stats { display:flex; justify-content:space-between; align-items:center; gap:12px;
-           padding:16px 6px 4px; font-size:13px; color:#6b7c74; flex-wrap:wrap; }
-  .random-btn { border:1px solid #cfe5da; background:#fff; color:#2d6a4f;
-                padding:8px 16px; border-radius:999px; font-size:13px;
-                font-weight:600; cursor:pointer; transition:.18s; }
-  .random-btn:hover { background:#e8f5ee; border-color:#40916c; transform:translateY(-1px); }
-  .random-result { display:none; background:#fff; border-radius:16px; padding:18px;
-                   margin-top:12px; box-shadow:0 4px 16px rgba(45,106,79,.08); }
-  .random-result.show { display:block; }
-  .random-title { font-weight:700; color:#2d6a4f; margin-bottom:12px; font-size:15px; }
-  .random-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
-  .random-item { background:#f7fbf9; border:1px solid #edf5f1; border-radius:12px;
-                 padding:12px; display:flex; flex-direction:column; gap:5px; }
-  .random-item b { font-size:15px; }
-  .random-item small { color:#7b8a83; font-size:12px; }
-  .random-tip { margin-top:12px; font-size:12px; color:#7b8a83; }
-  .table-card { background:#fff; border-radius:16px; overflow:hidden;
-                margin-top:14px; box-shadow:0 4px 16px rgba(45,106,79,.08); }
-  .table-scroll { overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; font-size:14px; min-width:760px; }
-  thead th { background:#f0f7f3; color:#2d6a4f; font-weight:600; text-align:left;
-             padding:13px 14px; white-space:nowrap; border-bottom:2px solid #d8ebe1; font-size:13px; }
-  tbody td { padding:11px 14px; border-bottom:1px solid #eef4f0; vertical-align:top; }
-  tbody tr:hover { background:#f7fbf9; }
-  .num { color:#9aa8a1; font-size:12px; }
-  .food { font-weight:600; }
-  .sub { color:#6b7c74; font-size:13px; }
-  .portion { color:#4a5b53; font-size:13px; white-space:nowrap; }
-  .pill { display:inline-block; padding:2px 10px; border-radius:999px;
-          font-size:12px; font-weight:600; white-space:nowrap; }
-  .msg { text-align:center; padding:44px; color:#9aa8a1; }
-  footer { text-align:center; font-size:12px; color:#8a9992; padding:30px 16px 50px; }
-  @media (max-width:720px) {
-    header h1 { font-size:22px; }
-    .random-grid { grid-template-columns:repeat(2,1fr); }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b50">
+  <title>减脂餐食物大全</title>
+  <style>
+    :root {
+      --green-950: #123d30;
+      --green-900: #174f3e;
+      --green-800: #176b50;
+      --green-700: #21845f;
+      --green-100: #e4f3eb;
+      --green-50: #f2f8f4;
+      --ink: #1b2a24;
+      --muted: #718078;
+      --line: #e8eee9;
+      --surface: #ffffff;
+      --page: #f4f7f4;
+      --shadow: 0 12px 34px rgba(26, 73, 53, .07);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: "Microsoft YaHei", "微软雅黑", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 0 76px;
+      color: #fff;
+      background: linear-gradient(118deg, #123f31 0%, #176b50 56%, #32946b 100%);
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { width: 330px; height: 330px; right: -70px; top: -190px; }
+    .hero::after { width: 230px; height: 230px; right: 100px; top: -160px; }
+    .wrap { width: min(1180px, calc(100% - 36px)); margin: 0 auto; position: relative; }
+    .brand-line { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; color: rgba(255,255,255,.78); font-size: 13px; letter-spacing: .08em; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.25); border-radius: 11px; background: rgba(255,255,255,.13); font-size: 18px; }
+    h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.2; font-weight: 800; letter-spacing: -.045em; }
+    .hero-desc { margin: 13px 0 0; color: rgba(255,255,255,.82); font-size: 14px; letter-spacing: .015em; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .hero-badge { padding: 6px 11px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; color: rgba(255,255,255,.9); background: rgba(255,255,255,.1); font-size: 12px; }
+
+    main { margin-top: -42px; padding-bottom: 10px; }
+    .surface { border: 1px solid rgba(225,235,228,.9); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 18px; }
+    .metric { min-width: 0; padding: 14px 16px; border-radius: 14px; background: #f7faf8; }
+    .metric-label { color: var(--muted); font-size: 12px; }
+    .metric-value { margin-top: 2px; color: var(--green-900); font-size: 26px; font-weight: 800; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+    .metric-note { color: #8c9992; font-size: 11px; }
+
+    .tools { margin-top: 16px; padding: 18px; }
+    .search-row { display: flex; gap: 10px; }
+    .search-box { position: relative; flex: 1; min-width: 0; }
+    .search-icon { position: absolute; top: 50%; left: 15px; transform: translateY(-50%); color: #83928a; font-size: 17px; pointer-events: none; }
+    .search-input {
+      width: 100%; height: 48px; padding: 0 44px 0 43px;
+      border: 1px solid #dfe8e2; border-radius: 13px; outline: none;
+      color: var(--ink); background: #fbfdfb; font-size: 14px; transition: .18s;
+    }
+    .search-input:focus { border-color: #64a887; background: #fff; box-shadow: 0 0 0 4px rgba(33,132,95,.1); }
+    .clear-search { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); width: 28px; height: 28px; border: 0; border-radius: 8px; color: #77877e; background: transparent; font-size: 18px; }
+    .clear-search:hover { background: #edf4ef; }
+    .primary-btn, .secondary-btn, .select-control, .icon-btn {
+      min-height: 42px; border: 1px solid #dce8e0; border-radius: 11px; background: #fff; color: #345347;
+      transition: .18s;
+    }
+    .primary-btn { padding: 0 17px; border-color: var(--green-800); color: #fff; background: var(--green-800); font-size: 13px; font-weight: 650; white-space: nowrap; }
+    .primary-btn:hover { border-color: var(--green-900); background: var(--green-900); transform: translateY(-1px); }
+    .secondary-btn { padding: 0 13px; font-size: 13px; }
+    .secondary-btn:hover, .icon-btn:hover { border-color: #9bcab0; color: var(--green-800); background: #f3faf5; }
+    .filters { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(150px, 1fr) auto auto auto; gap: 9px; margin-top: 13px; }
+    .select-control { width: 100%; padding: 0 34px 0 12px; outline: none; color: #3d5148; background-color: #fff; font-size: 13px; }
+    .select-control:focus { border-color: #64a887; box-shadow: 0 0 0 3px rgba(33,132,95,.09); }
+    .toggle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 104px; padding: 0 12px; border: 1px solid #dce8e0; border-radius: 11px; color: #52665b; background: #fff; font-size: 13px; white-space: nowrap; }
+    .toggle-btn.active { border-color: #9bcab0; color: var(--green-800); background: #eff8f2; font-weight: 650; }
+    .chips-wrap { margin-top: 17px; }
+    .section-caption { margin-bottom: 9px; color: #849188; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 11px; border: 1px solid #e3ebe5; border-radius: 999px; color: #5c6c63; background: #fff; font-size: 12px; transition: .16s; }
+    .chip:hover { border-color: #a8ceb7; color: var(--green-800); }
+    .chip.active { border-color: var(--green-800); color: #fff; background: var(--green-800); }
+    .chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--chip-dot, #91a49a); }
+    .chip.active .chip-dot { background: #fff !important; }
+    .chip-count { opacity: .72; font-size: 11px; }
+
+    .result-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 2px 10px; }
+    .result-title { font-size: 17px; font-weight: 750; letter-spacing: -.02em; }
+    .result-hint { margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .result-actions { display: flex; gap: 8px; }
+    .icon-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 12px; }
+
+    .random-panel { display: none; margin: 0 0 14px; padding: 18px; border: 1px solid #d9ebdf; border-radius: var(--radius); background: linear-gradient(135deg,#f1faf4,#fff 75%); box-shadow: 0 8px 24px rgba(26,73,53,.05); }
+    .random-panel.show { display: block; animation: appear .22s ease-out; }
+    @keyframes appear { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+    .random-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 13px; }
+    .random-title { display: flex; align-items: center; gap: 9px; color: var(--green-900); font-weight: 750; }
+    .random-subtitle { color: #7c8c82; font-size: 12px; }
+    .random-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+    .random-item { padding: 13px; border: 1px solid #e4eee7; border-radius: 13px; background: rgba(255,255,255,.85); }
+    .random-item-label { color: #829188; font-size: 11px; }
+    .random-item-name { margin-top: 4px; color: #233d31; font-size: 15px; font-weight: 750; }
+    .random-item-portion { margin-top: 3px; color: #74837a; font-size: 11px; }
+    .random-tip { margin-top: 11px; color: #849188; font-size: 11px; }
+
+    .table-card { overflow: hidden; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead { background: #f6faf7; }
+    th { padding: 13px 14px; border-bottom: 1px solid #e7eee9; color: #728178; text-align: left; white-space: nowrap; font-size: 11px; font-weight: 700; }
+    th button { padding: 0; border: 0; color: inherit; background: none; font-size: inherit; font-weight: inherit; }
+    th button:hover { color: var(--green-800); }
+    td { padding: 13px 14px; border-bottom: 1px solid #edf2ee; vertical-align: middle; }
+    tbody tr { transition: background .13s; }
+    tbody tr:hover { background: #f8fbf9; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .num { width: 56px; color: #a0aaa4; font-variant-numeric: tabular-nums; }
+    .food-name { color: #243b30; font-weight: 750; letter-spacing: .01em; white-space: nowrap; }
+    .food-meta { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+    .rarity-pill { display: inline-flex; align-items: center; padding: 2px 7px; border: 1px solid #eee5d6; border-radius: 999px; color: #98713b; background: #fbf6ed; font-size: 10px; font-weight: 600; white-space: nowrap; }
+    .low-frequency-note { margin-top: 12px; padding: 10px 12px; border: 1px solid #f0e8d9; border-radius: 11px; color: #806d4d; background: #fdfaf4; font-size: 12px; line-height: 1.6; }
+    .sub-name { color: #839087; }
+    .tip-cell { min-width: 210px; color: #63736a; }
+    .portion-cell { min-width: 140px; color: #3f5d4d; white-space: nowrap; }
+    .category-pill { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: 650; white-space: nowrap; }
+    .favorite-btn { width: 30px; height: 30px; border: 1px solid transparent; border-radius: 9px; color: #a4afa8; background: transparent; font-size: 17px; line-height: 1; }
+    .favorite-btn:hover { border-color: #f3dfaa; color: #c48a19; background: #fffaf0; }
+    .favorite-btn.saved { color: #d49a23; background: #fff8e8; }
+    .empty { padding: 54px 20px !important; color: #8b9990; text-align: center; }
+    .empty-icon { display: block; margin-bottom: 8px; font-size: 27px; }
+    .table-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-top: 1px solid #edf2ee; color: #819087; font-size: 12px; }
+    .pagination { display: flex; align-items: center; gap: 5px; }
+    .page-btn { min-width: 31px; height: 31px; padding: 0 8px; border: 1px solid #e2ebe4; border-radius: 8px; color: #5c6d63; background: #fff; font-size: 12px; }
+    .page-btn:hover:not(:disabled) { border-color: #9bcab0; color: var(--green-800); }
+    .page-btn.active { border-color: var(--green-800); color: #fff; background: var(--green-800); }
+    .page-btn:disabled { cursor: not-allowed; opacity: .4; }
+    .page-size { width: auto; min-height: 31px; padding-top: 0; padding-bottom: 0; font-size: 11px; }
+    footer { padding: 24px 12px 38px; color: #8b9991; text-align: center; font-size: 11px; line-height: 1.8; }
+    .toast { position: fixed; z-index: 10; left: 50%; bottom: 26px; transform: translate(-50%, 15px); padding: 10px 15px; border-radius: 10px; color: #fff; background: #203d30; box-shadow: 0 8px 24px rgba(0,0,0,.18); font-size: 13px; opacity: 0; pointer-events: none; transition: .2s; }
+    .toast.show { transform: translate(-50%,0); opacity: 1; }
+
+    /* 预留的食物缩略图：images/食物名称.jpg 存在则显示，否则显示分类图标 */
+    .food-thumb {
+      position: relative;
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid #e6eee8;
+      background: #f1f7f3;
+      display: inline-block;
+    }
+    .food-thumb .thumb-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      line-height: 1;
+      opacity: .6;
+    }
+    .food-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .random-grid { grid-template-columns: repeat(2,1fr); }
+      .result-head { align-items: flex-start; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 24px, 1180px); }
+      .hero { padding: 25px 0 68px; }
+      .brand-line { margin-bottom: 16px; }
+      .hero-desc { max-width: 330px; font-size: 13px; }
+      .hero-badges { margin-top: 16px; }
+      main { margin-top: -35px; }
+      .overview { gap: 7px; padding: 11px; }
+      .metric { padding: 10px 9px; }
+      .metric-value { font-size: 21px; }
+      .metric-label { font-size: 10px; }
+      .metric-note { font-size: 9px; }
+      .tools { padding: 13px; }
+      .search-row { flex-direction: column; }
+      .primary-btn { width: 100%; min-height: 43px; }
+      .filters { grid-template-columns: 1fr 1fr; gap: 7px; }
+      .toggle-btn { min-width: 0; }
+      .chip { min-height: 32px; padding: 0 9px; font-size: 11px; }
+      .result-head { display: block; margin-top: 17px; }
+      .result-actions { margin-top: 9px; }
+      .result-actions > * { flex: 1; justify-content: center; }
+      .random-top { align-items: flex-start; }
+      .random-top .result-actions { margin-top: 0; }
+      .random-grid { gap: 7px; }
+      .random-item { padding: 10px; }
+      .random-item-name { font-size: 13px; }
+      .table-scroll { overflow: visible; }
+      table, tbody { display: block; width: 100%; }
+      thead { display: none; }
+      tbody { padding: 9px; background: #f8faf8; }
+      tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin-bottom: 9px; padding: 10px 12px; border: 1px solid #e9efeb; border-radius: 13px; background: #fff; box-shadow: 0 3px 10px rgba(25,65,45,.035); }
+      tbody tr:last-child { margin-bottom: 0; }
+      td { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; padding: 6px 0; border: 0; text-align: right; font-size: 11px; }
+      td::before { flex: 0 0 auto; color: #9aa69e; content: attr(data-label); text-align: left; }
+      td.num { display: none; }
+      td.food-cell { grid-column: 1 / -1; justify-content: flex-start; padding: 2px 0 8px; text-align: left; }
+      td.food-cell::before { content: none; }
+      td.food-cell .food-name { font-size: 15px; }
+      td.food-cell .food-meta { flex-wrap: wrap; }
+      td.category-cell { justify-content: flex-start; grid-column: 1 / 2; }
+      td.category-cell::before { content: none; }
+      td.sub-cell { grid-column: 2 / 3; }
+      td.tip-cell { grid-column: 1 / -1; min-width: 0; text-align: left; }
+      td.tip-cell::before { min-width: 62px; }
+      td.portion-cell { grid-column: 1 / 2; min-width: 0; white-space: normal; }
+      td.favorite-cell { grid-column: 2 / 3; align-items: center; justify-content: flex-end; }
+      td.favorite-cell::before { content: "收藏"; }
+      .table-footer { flex-wrap: wrap; padding: 10px 12px; }
+      .pagination { width: 100%; justify-content: flex-end; }
+      .empty { display: block !important; }
+      .food-thumb { width: 30px; height: 30px; border-radius: 8px; }
+      .food-thumb .thumb-fallback { font-size: 14px; }
+    }
+    @media (max-width: 360px) {
+      .filters { grid-template-columns: 1fr; }
+      .overview { grid-template-columns: repeat(3,1fr); }
+      .random-grid { grid-template-columns: 1fr 1fr; }
+      .page-btn { min-width: 28px; }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>🥗 减脂餐食物大全</h1>
-    <p id="subtitle">数据来自 减脂餐.csv</p>
-  </div>
-</header>
-
-<div class="wrap">
-  <div class="toolbar">
-    <input class="search" id="search" placeholder="搜索食物，如 鸡胸肉 / 西兰花 / 燕麦 / 豆腐">
-    <div class="chips" id="chips"></div>
-  </div>
-
-  <div class="stats">
-    <span id="count">加载中…</span>
-    <button class="random-btn" id="randomBtn">🎲 随机搭配一餐</button>
-  </div>
-
-  <div class="random-result" id="randomResult"></div>
-
-  <div class="table-card">
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th><th>大类</th><th>子类</th>
-            <th>食物</th><th>推荐吃法 / 注意</th><th>份量参考</th>
-          </tr>
-        </thead>
-        <tbody id="tbody">
-          <tr><td colspan="6" class="msg">正在加载 减脂餐.csv …</td></tr>
-        </tbody>
-      </table>
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand-line"><span class="brand-mark">🥗</span><span>HEALTHY FOOD GUIDE</span></div>
+      <h1>减脂餐食物大全</h1>
+      <p class="hero-desc">把食物选简单一点，让健康饮食更容易坚持。</p>
+      <div class="hero-badges">
+        <span class="hero-badge">按食物类别整理</span>
+        <span class="hero-badge">支持搜索与排序</span>
+        <span class="hero-badge">收藏常吃食物</span>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <footer>份量为常见参考，需按体重、性别、活动量与减脂目标调整 · 特殊人群请咨询营养师</footer>
-</div>
-<script>
-const CAT_COLORS = {
-  "蛋白质":{bg:"#e0edff",fg:"#1d4ed8",dot:"#3b82f6"},
-  "主食":{bg:"#fff1e0",fg:"#b45309",dot:"#f59e0b"},
-  "蔬菜":{bg:"#e3f6e8",fg:"#15803d",dot:"#22c55e"},
-  "水果":{bg:"#f3e8ff",fg:"#7e22ce",dot:"#a855f7"},
-  "脂肪":{bg:"#fef9c3",fg:"#a16207",dot:"#eab308"},
-  "调味":{bg:"#f1f5f9",fg:"#475569",dot:"#6b7280"},
-  "饮品":{bg:"#dff5f7",fg:"#0e7490",dot:"#06b6d4"},
-  "少选/限制":{bg:"#fee2e2",fg:"#b91c1c",dot:"#ef4444"}
-};
+  <main class="wrap">
+    <section class="surface overview" aria-label="数据概览">
+      <div class="metric"><div class="metric-label">食物总数</div><div class="metric-value" id="totalMetric">—</div><div class="metric-note">当前食物库</div></div>
+      <div class="metric"><div class="metric-label">食物大类</div><div class="metric-value" id="categoryMetric">—</div><div class="metric-note">分类浏览更方便</div></div>
+      <div class="metric"><div class="metric-label">我的收藏</div><div class="metric-value" id="favoriteMetric">0</div><div class="metric-note">保存在当前浏览器</div></div>
+    </section>
 
+    <section class="surface tools" aria-label="搜索和筛选">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input id="search" class="search-input" type="search" placeholder="搜索食物名称、分类或吃法，例如：鸡胸肉、西兰花、少油" autocomplete="off">
+          <button class="clear-search" id="clearSearch" type="button" aria-label="清空搜索" title="清空搜索">×</button>
+        </div>
+        <button class="primary-btn" id="randomBtn" type="button">✦ 随机搭配一餐</button>
+      </div>
 
-let DATA = [];
-let currentCat = "全部";
+      <div class="filters">
+        <select id="subcategory" class="select-control" aria-label="筛选子类"><option value="全部">全部子类</option></select>
+        <select id="sortBy" class="select-control" aria-label="排序方式">
+          <option value="id">按原始序号</option>
+          <option value="name">按食物名称</option>
+          <option value="category">按大类</option>
+          <option value="subcategory">按子类</option>
+        </select>
+        <button id="sortDirection" class="toggle-btn" type="button" title="切换排序方向">↑ 正序</button>
+        <button id="favoriteFilter" class="toggle-btn" type="button" aria-pressed="false">☆ 只看收藏</button>
+        <button id="lowFrequencyFilter" class="toggle-btn" type="button" aria-pressed="false" title="默认隐藏不常见食材；仍可通过搜索找到">☷ 显示低频食物</button>
+      </div>
+      <div class="low-frequency-note">默认收起不常见、较难买到的食材，不参与随机搭配；直接搜索食物名称仍能找到它们，也可以打开“显示低频食物”浏览完整列表。低频标记在 foods.csv 第 7 列，1 表示低频。</div>
 
-const tbody = document.getElementById("tbody");
-const chipsEl = document.getElementById("chips");
-const searchEl = document.getElementById("search");
-const countEl = document.getElementById("count");
-const randomBtn = document.getElementById("randomBtn");
-const randomResult = document.getElementById("randomResult");
-const subtitle = document.getElementById("subtitle");
+      <div class="chips-wrap">
+        <div class="section-caption">按大类快速筛选</div>
+        <div class="chips" id="chips"><span style="color:#91a097;font-size:12px">正在读取食物数据…</span></div>
+      </div>
+    </section>
 
-// 简单 CSV 解析：支持引号包裹字段和转义双引号
-function parseCSV(text) {
-  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1); // 去 BOM
-  const rows = [];
-  let row = [], field = "", inQuotes = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (inQuotes) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') { field += '"'; i++; }
-        else inQuotes = false;
-      } else field += ch;
-    } else {
-      if (ch === '"') inQuotes = true;
-      else if (ch === ',') { row.push(field); field = ""; }
-      else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ""; }
-      else if (ch === '\r') { /* skip */ }
-      else field += ch;
+    <div class="result-head">
+      <div>
+        <div class="result-title">食物列表</div>
+        <div class="result-hint" id="count">正在加载数据…</div>
+      </div>
+      <div class="result-actions">
+        <button class="icon-btn" id="resetBtn" type="button">↺ 重置筛选</button>
+      </div>
+    </div>
+
+    <section class="random-panel" id="randomPanel" aria-live="polite">
+      <div class="random-top">
+        <div><div class="random-title">🍽️ 今日随机搭配</div><div class="random-subtitle">一份蛋白质 + 一份主食 + 两份蔬菜</div></div>
+        <div class="result-actions">
+          <button class="icon-btn" id="copyMealBtn" type="button">复制搭配</button>
+          <button class="icon-btn" id="rerollBtn" type="button">↻ 换一组</button>
+        </div>
+      </div>
+      <div class="random-grid" id="randomGrid"></div>
+      <div class="random-tip">搭配仅作食物选择参考，实际份量请结合个人需求调整。</div>
+    </section>
+
+    <section class="surface table-card" aria-label="食物数据列表">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th><button type="button" data-sort="category">大类 ↕</button></th>
+              <th><button type="button" data-sort="subcategory">子类 ↕</button></th>
+              <th><button type="button" data-sort="name">食物名称 ↕</button></th>
+              <th>推荐吃法 / 注意</th>
+              <th>份量参考</th>
+              <th>收藏</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"><tr><td colspan="7" class="empty">正在加载 foods.csv…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="pageInfo">—</span>
+        <div class="pagination" id="pagination"></div>
+        <select id="pageSize" class="select-control page-size" aria-label="每页显示数量">
+          <option value="20">每页 20 条</option>
+          <option value="30" selected>每页 30 条</option>
+          <option value="50">每页 50 条</option>
+          <option value="100">每页 100 条</option>
+        </select>
+      </div>
+    </section>
+
+    <footer>
+      数据文件：foods.csv（第 7 列“低频食物”：1 表示低频，0 表示常见）· 份量为常见参考，需按体重、性别、活动量与减脂目标调整。<br>
+      食物图片：放到 images/ 文件夹，文件名与食物名称一致（如 images/鸡胸肉.jpg），未放图片时显示分类图标。<br>
+      特殊人群或有饮食限制者，请结合专业意见调整。收藏仅保存在当前浏览器中。
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 大类颜色配置：让分类一眼就能区分。
+    const CAT_COLORS = {
+      "蛋白质": { bg: "#e8f0ff", fg: "#315eaa", dot: "#5686d6" },
+      "主食": { bg: "#fff1df", fg: "#a96719", dot: "#e6a34b" },
+      "蔬菜": { bg: "#e5f5e9", fg: "#247747", dot: "#53a76c" },
+      "水果": { bg: "#f3eaff", fg: "#7650a6", dot: "#9c79c8" },
+      "脂肪": { bg: "#fff6d9", fg: "#92701a", dot: "#d2ac43" },
+      "调味": { bg: "#edf1f4", fg: "#5e6c77", dot: "#8797a3" },
+      "饮品": { bg: "#e2f5f7", fg: "#287783", dot: "#55aab5" },
+      "少选/限制": { bg: "#ffebeb", fg: "#b34b4b", dot: "#d66b6b" }
+    };
+
+    // 分类图标：食物图片不存在时作为占位显示。
+    const CAT_EMOJI = {
+      "蛋白质": "🥩",
+      "主食": "🍚",
+      "蔬菜": "🥦",
+      "水果": "🍎",
+      "脂肪": "🥜",
+      "调味": "🧂",
+      "饮品": "🥤",
+      "少选/限制": "⚠️"
+    };
+
+    let DATA = [];
+    let currentCategory = "全部";
+    let currentPage = 1;
+    let pageSize = 30;
+    let ascending = true;
+    let showFavoritesOnly = false;
+    let showLowFrequency = false; // 默认隐藏低频食物。
+    let favorites = new Set();
+    let lastMeal = [];
+    let toastTimer = null;
+
+    const $ = id => document.getElementById(id);
+    const elements = {
+      tbody: $("tbody"), chips: $("chips"), search: $("search"), count: $("count"),
+      subcategory: $("subcategory"), sortBy: $("sortBy"), sortDirection: $("sortDirection"),
+      favoriteFilter: $("favoriteFilter"), lowFrequencyFilter: $("lowFrequencyFilter"),
+      pagination: $("pagination"), pageInfo: $("pageInfo"),
+      pageSize: $("pageSize"), randomPanel: $("randomPanel"), randomGrid: $("randomGrid"), toast: $("toast")
+    };
+
+    // 解析 CSV，兼容字段中的逗号、换行和双引号。
+    function parseCSV(text) {
+      if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+      const rows = [];
+      let row = [], field = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (text[i + 1] === '"') { field += '"'; i++; }
+            else inQuotes = false;
+          } else field += ch;
+        } else if (ch === '"') inQuotes = true;
+        else if (ch === ',') { row.push(field); field = ""; }
+        else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ""; }
+        else if (ch !== '\r') field += ch;
+      }
+      if (field.length || row.length) { row.push(field); rows.push(row); }
+      return rows.filter(item => item.some(value => value.trim() !== ""));
     }
-  }
-  if (field.length || row.length) { row.push(field); rows.push(row); }
-  return rows.filter(r => r.some(c => c.trim() !== ""));
-}
 
-fetch("foods.csv", { cache: "no-store" })
-  .then(res => {
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    return res.text();
-  })
-  .then(text => {
-    const rows = parseCSV(text);
-    // 去掉表头
-    const header = rows.shift();
-    DATA = rows.map(r => [
-      Number(r[0]) || r[0], r[1] || "", r[2] || "",
-      r[3] || "", r[4] || "", r[5] || ""
-    ]).filter(r => r[3]);
-    subtitle.textContent = `数据来自 减脂餐.csv · 共 ${DATA.length} 项`;
-    initChips();
-    applyFilter();
-  })
-  .catch(err => {
-    console.error(err);
-    tbody.innerHTML = `<tr><td colspan="6" class="msg">
-      加载 CSV 失败：${err.message}<br><br>
-      请确认：<br>
-      1）减脂餐.csv 与 index.html 在同一文件夹<br>
-      2）用本地服务器打开（不要直接双击 file://）<br>
-      3）在终端运行：<code>python -m http.server 8000</code>，再访问 http://localhost:8000
-    </td></tr>`;
-    countEl.textContent = "加载失败";
-  });
+    // 防止 CSV 内容被当成 HTML 执行。
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
 
-function initChips() {
-  const cats = ["全部", ...new Set(DATA.map(d => d[1]))];
-  chipsEl.innerHTML = cats.map(c => {
-    const color = c === "全部" ? "#2d6a4f" : (CAT_COLORS[c]?.dot || "#999");
-    const n = c === "全部" ? DATA.length : DATA.filter(d => d[1] === c).length;
-    return `<button class="chip ${c === "全部" ? "active" : ""}" data-cat="${c}">
-      <span class="dot" style="background:${color}"></span>${c}
-      <span class="chip-count">${n}</span>
-    </button>`;
-  }).join("");
+    function loadFavorites() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("fatLossFoodFavorites") || "[]");
+        favorites = new Set(saved.map(String));
+      } catch (_) { favorites = new Set(); }
+      try {
+        showLowFrequency = localStorage.getItem("fatLossShowLowFrequency") === "true";
+      } catch (_) { showLowFrequency = false; }
+    }
 
-  chipsEl.addEventListener("click", e => {
-    const btn = e.target.closest(".chip");
-    if (!btn) return;
-    currentCat = btn.dataset.cat;
-    [...chipsEl.children].forEach(b => b.classList.toggle("active", b === btn));
-    applyFilter();
-  });
-}
+    function saveLowFrequencySetting() {
+      try { localStorage.setItem("fatLossShowLowFrequency", String(showLowFrequency)); }
+      catch (_) { /* 浏览器不支持本地保存时仍可正常使用。 */ }
+    }
 
-searchEl.addEventListener("input", applyFilter);
+    function saveFavorites() {
+      try { localStorage.setItem("fatLossFoodFavorites", JSON.stringify([...favorites])); }
+      catch (_) { showToast("浏览器未允许保存收藏"); }
+      $("favoriteMetric").textContent = favorites.size;
+    }
 
-function applyFilter() {
-  const q = searchEl.value.trim().toLowerCase();
-  const list = DATA.filter(d => {
-    const catOk = currentCat === "全部" || d[1] === currentCat;
-    const qOk = !q || d.slice(1).join(" ").toLowerCase().includes(q);
-    return catOk && qOk;
-  });
-  render(list);
-  countEl.textContent = `共 ${DATA.length} 项，当前显示 ${list.length} 项`;
-}
+    async function loadData() {
+      try {
+        const response = await fetch("foods.csv", { cache: "no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const rows = parseCSV(await response.text());
+        rows.shift(); // 跳过 CSV 表头。
+        DATA = rows.map(row => ({
+          id: Number(row[0]) || 0,
+          category: row[1] || "",
+          subcategory: row[2] || "",
+          name: row[3] || "",
+          tip: row[4] || "",
+          portion: row[5] || "",
+          lowFrequency: String(row[6] || "").trim() === "1" // 第 7 列：1=低频，0=常见
+        })).filter(item => item.name);
 
-function render(list) {
-  if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="6" class="msg">没有找到匹配的食物，换个关键词试试</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = list.map(d => {
-    const c = CAT_COLORS[d[1]] || { bg:"#eee", fg:"#333" };
-    return `<tr>
-      <td class="num">${d[0]}</td>
-      <td><span class="pill" style="background:${c.bg};color:${c.fg}">${d[1]}</span></td>
-      <td class="sub">${d[2]}</td>
-      <td class="food">${d[3]}</td>
-      <td>${d[4]}</td>
-      <td class="portion">${d[5]}</td>
-    </tr>`;
-  }).join("");
-}
+        if (!DATA.length) throw new Error("CSV 文件中没有有效数据");
+        loadFavorites();
+        $("totalMetric").textContent = DATA.length;
+        $("categoryMetric").textContent = new Set(DATA.map(item => item.category)).size;
+        $("favoriteMetric").textContent = favorites.size;
+        initCategories();
+        updateSubcategories();
+        applyFilters();
+      } catch (error) {
+        console.error(error);
+        elements.tbody.innerHTML = `<tr><td colspan="7" class="empty"><span class="empty-icon">⚠️</span>数据加载失败：${escapeHTML(error.message)}<br><br>请确认 foods.csv 与 index.html 放在同一文件夹，并通过本地服务器打开。<br>在该文件夹运行：<code>python -m http.server 8000</code><br>然后访问：<code>http://localhost:8000</code></td></tr>`;
+        elements.count.textContent = "数据加载失败";
+      }
+    }
 
-randomBtn.addEventListener("click", () => {
-  if (!DATA.length) return;
-  const pick = cat => {
-    const pool = DATA.filter(d => d[1] === cat && d[3] !== "无糖蛋白粉");
-    return pool[Math.floor(Math.random() * pool.length)];
-  };
-  const p = pick("蛋白质");
-  const s = pick("主食");
-  const v1 = pick("蔬菜");
-  let v2 = pick("蔬菜"), tries = 0;
-  while (v2[3] === v1[3] && tries < 30) { v2 = pick("蔬菜"); tries++; }
+    // 生成顶部分类按钮，并显示每类数量。
+    function initCategories() {
+      const categories = ["全部", ...new Set(DATA.map(item => item.category))];
+      const categoryData = DATA.filter(item => showLowFrequency || !item.lowFrequency);
+      elements.chips.innerHTML = categories.map(category => {
+        const color = CAT_COLORS[category]?.dot || "#91a49a";
+        const total = category === "全部" ? categoryData.length : categoryData.filter(item => item.category === category).length;
+        return `<button class="chip ${category === currentCategory ? "active" : ""}" type="button" data-category="${escapeHTML(category)}">
+          <span class="chip-dot" style="--chip-dot:${color}"></span><span>${escapeHTML(category)}</span><span class="chip-count">${total}</span>
+        </button>`;
+      }).join("");
+    }
 
-  randomResult.innerHTML = `
-    <div class="random-title">🎯 今日随机搭配</div>
-    <div class="random-grid">
-      <div class="random-item">
-        <span class="pill" style="background:#e0edff;color:#1d4ed8;align-self:flex-start">蛋白质</span>
-        <b>${p[3]}</b><small>${p[5]}</small>
-      </div>
-      <div class="random-item">
-        <span class="pill" style="background:#fff1e0;color:#b45309;align-self:flex-start">主食</span>
-        <b>${s[3]}</b><small>${s[5]}</small>
-      </div>
-      <div class="random-item">
-        <span class="pill" style="background:#e3f6e8;color:#15803d;align-self:flex-start">蔬菜</span>
-        <b>${v1[3]}</b><small>${v1[5]}</small>
-      </div>
-      <div class="random-item">
-        <span class="pill" style="background:#e3f6e8;color:#15803d;align-self:flex-start">蔬菜</span>
-        <b>${v2[3]}</b><small>${v2[5]}</small>
-      </div>
-    </div>
-    <div class="random-tip">搭配公式：1/2 蔬菜 + 1/4 蛋白质 + 1/4 主食 · 少油少盐少糖</div>
-  `;
-  randomResult.classList.add("show");
-});
-</script>
+    // 根据当前大类更新子类选项。
+    function updateSubcategories() {
+      const options = [...new Set(DATA
+        .filter(item => (showLowFrequency || !item.lowFrequency)
+          && (currentCategory === "全部" || item.category === currentCategory))
+        .map(item => item.subcategory))].filter(Boolean);
+      const oldValue = elements.subcategory.value;
+      elements.subcategory.innerHTML = '<option value="全部">全部子类</option>' + options.map(value =>
+        `<option value="${escapeHTML(value)}">${escapeHTML(value)}</option>`).join("");
+      elements.subcategory.value = options.includes(oldValue) ? oldValue : "全部";
+    }
+
+    function getFilteredData() {
+      const keyword = elements.search.value.trim().toLocaleLowerCase();
+      const subcategory = elements.subcategory.value;
+      const sortBy = elements.sortBy.value;
+      const filtered = DATA.filter(item => {
+        const categoryOK = currentCategory === "全部" || item.category === currentCategory;
+        const subcategoryOK = subcategory === "全部" || item.subcategory === subcategory;
+        const favoriteOK = !showFavoritesOnly || favorites.has(String(item.id));
+        const isLowFrequency = item.lowFrequency;
+        // 默认不显示低频食物；输入关键词搜索时，会把匹配的低频食物也显示出来。
+        const frequencyOK = showLowFrequency || !isLowFrequency || Boolean(keyword);
+        const keywordOK = !keyword || [item.category, item.subcategory, item.name, item.tip, item.portion]
+          .join(" ").toLocaleLowerCase().includes(keyword);
+        return categoryOK && subcategoryOK && favoriteOK && frequencyOK && keywordOK;
+      });
+
+      filtered.sort((a, b) => {
+        let result = 0;
+        if (sortBy === "id") result = a.id - b.id;
+        else {
+          const key = sortBy === "name" ? "name" : sortBy === "category" ? "category" : "subcategory";
+          result = a[key].localeCompare(b[key], "zh-CN", { numeric: true, sensitivity: "base" });
+        }
+        return ascending ? result : -result;
+      });
+      return filtered;
+    }
+
+    // 生成食物缩略图：图片加载成功则显示图片，失败则移除 img，露出分类图标。
+    function foodThumb(item) {
+      const emoji = CAT_EMOJI[item.category] || "🍽️";
+      const src = "images/" + encodeURIComponent(item.name) + ".jpg";
+      return `<span class="food-thumb" aria-hidden="true">
+        <span class="thumb-fallback">${emoji}</span>
+        <img src="${src}" alt="" loading="lazy" onerror="this.remove()">
+      </span>`;
+    }
+
+    function renderRows(list) {
+      if (!list.length) {
+        elements.tbody.innerHTML = `<tr><td colspan="7" class="empty"><span class="empty-icon">🔎</span>没有找到符合条件的食物<br>试试其他关键词，或重置筛选条件。</td></tr>`;
+        return;
+      }
+      elements.tbody.innerHTML = list.map(item => {
+        const color = CAT_COLORS[item.category] || { bg: "#eef2ef", fg: "#52645a" };
+        const saved = favorites.has(String(item.id));
+        return `<tr>
+          <td class="num" data-label="序号">${item.id}</td>
+          <td class="category-cell" data-label="大类"><span class="category-pill" style="background:${color.bg};color:${color.fg}">${escapeHTML(item.category)}</span></td>
+          <td class="sub-cell sub-name" data-label="子类">${escapeHTML(item.subcategory)}</td>
+          <td class="food-cell" data-label="食物"><span class="food-meta">${foodThumb(item)}<span class="food-name">${escapeHTML(item.name)}</span>${item.lowFrequency ? '<span class="rarity-pill">较少见</span>' : ''}</span></td>
+          <td class="tip-cell" data-label="推荐吃法">${escapeHTML(item.tip)}</td>
+          <td class="portion-cell" data-label="份量参考">${escapeHTML(item.portion)}</td>
+          <td class="favorite-cell" data-label="收藏"><button class="favorite-btn ${saved ? "saved" : ""}" data-favorite="${item.id}" type="button" aria-label="${saved ? "取消收藏" : "加入收藏"}" title="${saved ? "取消收藏" : "加入收藏"}">${saved ? "★" : "☆"}</button></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderPagination(total) {
+      const pages = Math.max(1, Math.ceil(total / pageSize));
+      currentPage = Math.min(currentPage, pages);
+      const start = total ? (currentPage - 1) * pageSize + 1 : 0;
+      const end = Math.min(currentPage * pageSize, total);
+      elements.pageInfo.textContent = total ? `显示 ${start}–${end} 条，共 ${total} 条` : "暂无数据";
+      const buttons = [];
+      buttons.push(`<button class="page-btn" data-page="${currentPage - 1}" ${currentPage <= 1 ? "disabled" : ""} aria-label="上一页">‹</button>`);
+      let first = Math.max(1, currentPage - 2);
+      let last = Math.min(pages, first + 4);
+      first = Math.max(1, last - 4);
+      if (first > 1) buttons.push(`<button class="page-btn" data-page="1">1</button>${first > 2 ? '<span>…</span>' : ""}`);
+      for (let page = first; page <= last; page++) buttons.push(`<button class="page-btn ${page === currentPage ? "active" : ""}" data-page="${page}" ${page === currentPage ? 'aria-current="page"' : ""}>${page}</button>`);
+      if (last < pages) buttons.push(`${last < pages - 1 ? '<span>…</span>' : ""}<button class="page-btn" data-page="${pages}">${pages}</button>`);
+      buttons.push(`<button class="page-btn" data-page="${currentPage + 1}" ${currentPage >= pages ? "disabled" : ""} aria-label="下一页">›</button>`);
+      elements.pagination.innerHTML = buttons.join("");
+    }
+
+    function applyFilters() {
+      const list = getFilteredData();
+      const pages = Math.max(1, Math.ceil(list.length / pageSize));
+      currentPage = Math.min(currentPage, pages);
+      const visible = list.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+      renderRows(visible);
+      renderPagination(list.length);
+      const lowFrequencyCount = DATA.filter(item => item.lowFrequency).length;
+      const frequencyHint = elements.search.value.trim()
+        ? "搜索结果包含匹配的低频食物"
+        : showLowFrequency ? "已显示全部食物" : `已收起 ${lowFrequencyCount} 种较少见食物（仍可搜索）`;
+      elements.count.textContent = `当前显示 ${list.length} 项 · 食物库共 ${DATA.length} 项 · ${frequencyHint}`;
+      elements.sortDirection.textContent = ascending ? "↑ 正序" : "↓ 倒序";
+      elements.favoriteFilter.classList.toggle("active", showFavoritesOnly);
+      elements.favoriteFilter.setAttribute("aria-pressed", String(showFavoritesOnly));
+      elements.favoriteFilter.textContent = showFavoritesOnly ? "★ 正在看收藏" : "☆ 只看收藏";
+      elements.lowFrequencyFilter.classList.toggle("active", showLowFrequency);
+      elements.lowFrequencyFilter.setAttribute("aria-pressed", String(showLowFrequency));
+      elements.lowFrequencyFilter.textContent = showLowFrequency ? "✓ 已显示低频食物" : "☷ 显示低频食物";
+    }
+
+    function showToast(message) {
+      elements.toast.textContent = message;
+      elements.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => elements.toast.classList.remove("show"), 1900);
+    }
+
+    function toggleFavorite(id) {
+      const key = String(id);
+      if (favorites.has(key)) favorites.delete(key);
+      else favorites.add(key);
+      saveFavorites();
+      applyFilters();
+    }
+
+    function pickRandom(category, used) {
+      const pool = DATA.filter(item => item.category === category
+        && !item.lowFrequency
+        && !used.has(item.name));
+      if (!pool.length) return null;
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      used.add(item.name);
+      return item;
+    }
+
+    // 随机搭配只从蛋白质、主食和蔬菜中选择，不抽取“少选/限制”类。
+    function createMeal() {
+      const used = new Set();
+      lastMeal = [pickRandom("蛋白质", used), pickRandom("主食", used), pickRandom("蔬菜", used), pickRandom("蔬菜", used)].filter(Boolean);
+      if (lastMeal.length < 4) { showToast("可用于搭配的食物数据不足"); return; }
+      const labels = ["蛋白质", "主食", "蔬菜", "蔬菜"];
+      elements.randomGrid.innerHTML = lastMeal.map((item, index) => `
+        <div class="random-item">
+          <div class="random-item-label">${labels[index]}</div>
+          <div class="random-item-name">${escapeHTML(item.name)}</div>
+          <div class="random-item-portion">${escapeHTML(item.portion)}</div>
+        </div>`).join("");
+      elements.randomPanel.classList.add("show");
+    }
+
+    async function copyMeal() {
+      if (!lastMeal.length) return;
+      const labels = ["蛋白质", "主食", "蔬菜", "蔬菜"];
+      const content = lastMeal.map((item, index) => `${labels[index]}：${item.name}（${item.portion}）`).join("\n");
+      try {
+        await navigator.clipboard.writeText("今日随机搭配\n" + content);
+        showToast("搭配内容已复制");
+      } catch (_) { showToast("复制失败，请手动选择内容"); }
+    }
+
+    // 分类按钮事件。
+    elements.chips.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      currentCategory = button.dataset.category;
+      currentPage = 1;
+      [...elements.chips.querySelectorAll(".chip")].forEach(chip => chip.classList.toggle("active", chip === button));
+      updateSubcategories();
+      applyFilters();
+    });
+
+    // 收藏按钮事件。
+    elements.tbody.addEventListener("click", event => {
+      const button = event.target.closest("[data-favorite]");
+      if (button) toggleFavorite(button.dataset.favorite);
+    });
+
+    // 分页按钮事件。
+    elements.pagination.addEventListener("click", event => {
+      const button = event.target.closest("[data-page]");
+      if (!button || button.disabled) return;
+      currentPage = Number(button.dataset.page) || 1;
+      applyFilters();
+      document.querySelector(".table-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    elements.search.addEventListener("input", () => { currentPage = 1; applyFilters(); });
+    $("clearSearch").addEventListener("click", () => { elements.search.value = ""; currentPage = 1; applyFilters(); elements.search.focus(); });
+    elements.subcategory.addEventListener("change", () => { currentPage = 1; applyFilters(); });
+    elements.sortBy.addEventListener("change", () => { currentPage = 1; applyFilters(); });
+    elements.sortDirection.addEventListener("click", () => { ascending = !ascending; currentPage = 1; applyFilters(); });
+    elements.favoriteFilter.addEventListener("click", () => { showFavoritesOnly = !showFavoritesOnly; currentPage = 1; applyFilters(); });
+    elements.lowFrequencyFilter.addEventListener("click", () => {
+      showLowFrequency = !showLowFrequency;
+      saveLowFrequencySetting();
+      currentPage = 1;
+      initCategories();
+      updateSubcategories();
+      applyFilters();
+      showToast(showLowFrequency ? "已显示较少见食物" : "已隐藏较少见食物；仍可搜索");
+    });
+    elements.pageSize.addEventListener("change", () => { pageSize = Number(elements.pageSize.value) || 30; currentPage = 1; applyFilters(); });
+    $("randomBtn").addEventListener("click", () => { createMeal(); elements.randomPanel.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+    $("rerollBtn").addEventListener("click", createMeal);
+    $("copyMealBtn").addEventListener("click", copyMeal);
+    $("resetBtn").addEventListener("click", () => {
+      currentCategory = "全部";
+      currentPage = 1;
+      showFavoritesOnly = false;
+      showLowFrequency = false;
+      saveLowFrequencySetting();
+      ascending = true;
+      elements.search.value = "";
+      elements.sortBy.value = "id";
+      initCategories();
+      updateSubcategories();
+      applyFilters();
+      showToast("筛选条件已重置");
+    });
+
+    // 点击表头也可以快速切换排序字段。
+    document.querySelector("thead").addEventListener("click", event => {
+      const button = event.target.closest("[data-sort]");
+      if (!button) return;
+      const key = button.dataset.sort;
+      if (elements.sortBy.value === key) ascending = !ascending;
+      else { elements.sortBy.value = key; ascending = true; }
+      currentPage = 1;
+      applyFilters();
+    });
+
+    loadData();
+  </script>
 </body>
 </html>
