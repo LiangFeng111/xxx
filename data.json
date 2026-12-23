@@ -6,6 +6,12 @@
   },
   "links": [
     {
+      "category": "常用工具",
+      "title": "减肥食谱",
+      "url": "resource/减肥食谱",
+      "icon": "link"
+    },
+    {
       "category": "模块",
       "title": "root模块等等",
       "url": "https://kkoo-10d3w3jv.maozi.io/",
@@ -60,37 +66,37 @@
       "icon": "tv"
     },
     {
-      "category": "日常工具",
+      "category": "常用工具",
       "title": "舔狗日记",
       "url": "resource/工具/tgrj/",
       "icon": "heart"
     },
     {
-      "category": "日常工具",
+      "category": "常用工具",
       "title": "配色表",
       "url": "resource/工具/psb/",
       "icon": "palette"
     },
     {
-      "category": "日常工具",
+      "category": "常用工具",
       "title": "图片加水印",
       "url": "resource/工具/idcard/",
       "icon": "image"
     },
     {
-      "category": "日常工具",
+      "category": "常用工具",
       "title": "九宫格图拆分器",
       "url": "resource/工具/jggcf/",
       "icon": "grid"
     },
     {
-      "category": "日常工具",
+      "category": "常用工具",
       "title": "亲戚关系计算器",
       "url": "resource/工具/qqjsq/",
       "icon": "users"
     },
     {
-      "category": "日常工具",
+      "category": "常用工具",
       "title": "暗号口令在线转换",
       "url": "resource/工具/anhao/",
       "icon": "lock"
