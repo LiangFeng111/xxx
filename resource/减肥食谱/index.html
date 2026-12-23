@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>减脂餐食物大全</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         background: #f4f8f5; color: #1b2a24; line-height: 1.6; }
+  header { background: linear-gradient(135deg,#2d6a4f,#40916c); color:#fff; padding:36px 0 46px; }
+  header h1 { font-size: 28px; }
+  header p { opacity:.88; margin-top:8px; font-size:14px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 16px; }
+  .toolbar { background:#fff; border-radius:16px; padding:18px;
+             box-shadow:0 4px 16px rgba(45,106,79,.08); margin-top:-28px; }
+  .search { width:100%; padding:13px 16px; border:1px solid #dbe6e0; border-radius:11px;
+            font-size:15px; outline:none; background:#fbfdfc; }
+  .search:focus { border-color:#40916c; background:#fff; box-shadow:0 0 0 3px rgba(64,145,108,.14); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; padding:6px 13px;
+          border-radius:999px; border:1px solid #dbe6e0; background:#fff;
+          cursor:pointer; font-size:13px; color:#3c4f47; transition:.18s; user-select:none; }
+  .chip:hover { border-color:#40916c; transform:translateY(-1px); }
+  .chip.active { background:#2d6a4f; color:#fff; border-color:#2d6a4f; }
+  .chip .dot { width:8px; height:8px; border-radius:50%; }
+  .chip .chip-count { font-size:11px; opacity:.7; }
+  .stats { display:flex; justify-content:space-between; align-items:center; gap:12px;
+           padding:16px 6px 4px; font-size:13px; color:#6b7c74; flex-wrap:wrap; }
+  .random-btn { border:1px solid #cfe5da; background:#fff; color:#2d6a4f;
+                padding:8px 16px; border-radius:999px; font-size:13px;
+                font-weight:600; cursor:pointer; transition:.18s; }
+  .random-btn:hover { background:#e8f5ee; border-color:#40916c; transform:translateY(-1px); }
+  .random-result { display:none; background:#fff; border-radius:16px; padding:18px;
+                   margin-top:12px; box-shadow:0 4px 16px rgba(45,106,79,.08); }
+  .random-result.show { display:block; }
+  .random-title { font-weight:700; color:#2d6a4f; margin-bottom:12px; font-size:15px; }
+  .random-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .random-item { background:#f7fbf9; border:1px solid #edf5f1; border-radius:12px;
+                 padding:12px; display:flex; flex-direction:column; gap:5px; }
+  .random-item b { font-size:15px; }
+  .random-item small { color:#7b8a83; font-size:12px; }
+  .random-tip { margin-top:12px; font-size:12px; color:#7b8a83; }
+  .table-card { background:#fff; border-radius:16px; overflow:hidden;
+                margin-top:14px; box-shadow:0 4px 16px rgba(45,106,79,.08); }
+  .table-scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; min-width:760px; }
+  thead th { background:#f0f7f3; color:#2d6a4f; font-weight:600; text-align:left;
+             padding:13px 14px; white-space:nowrap; border-bottom:2px solid #d8ebe1; font-size:13px; }
+  tbody td { padding:11px 14px; border-bottom:1px solid #eef4f0; vertical-align:top; }
+  tbody tr:hover { background:#f7fbf9; }
+  .num { color:#9aa8a1; font-size:12px; }
+  .food { font-weight:600; }
+  .sub { color:#6b7c74; font-size:13px; }
+  .portion { color:#4a5b53; font-size:13px; white-space:nowrap; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:999px;
+          font-size:12px; font-weight:600; white-space:nowrap; }
+  .msg { text-align:center; padding:44px; color:#9aa8a1; }
+  footer { text-align:center; font-size:12px; color:#8a9992; padding:30px 16px 50px; }
+  @media (max-width:720px) {
+    header h1 { font-size:22px; }
+    .random-grid { grid-template-columns:repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🥗 减脂餐食物大全</h1>
+    <p id="subtitle">数据来自 减脂餐.csv</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <input class="search" id="search" placeholder="搜索食物，如 鸡胸肉 / 西兰花 / 燕麦 / 豆腐">
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="stats">
+    <span id="count">加载中…</span>
+    <button class="random-btn" id="randomBtn">🎲 随机搭配一餐</button>
+  </div>
+
+  <div class="random-result" id="randomResult"></div>
+
+  <div class="table-card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>大类</th><th>子类</th>
+            <th>食物</th><th>推荐吃法 / 注意</th><th>份量参考</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr><td colspan="6" class="msg">正在加载 减脂餐.csv …</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>份量为常见参考，需按体重、性别、活动量与减脂目标调整 · 特殊人群请咨询营养师</footer>
+</div>
+<script>
+const CAT_COLORS = {
+  "蛋白质":{bg:"#e0edff",fg:"#1d4ed8",dot:"#3b82f6"},
+  "主食":{bg:"#fff1e0",fg:"#b45309",dot:"#f59e0b"},
+  "蔬菜":{bg:"#e3f6e8",fg:"#15803d",dot:"#22c55e"},
+  "水果":{bg:"#f3e8ff",fg:"#7e22ce",dot:"#a855f7"},
+  "脂肪":{bg:"#fef9c3",fg:"#a16207",dot:"#eab308"},
+  "调味":{bg:"#f1f5f9",fg:"#475569",dot:"#6b7280"},
+  "饮品":{bg:"#dff5f7",fg:"#0e7490",dot:"#06b6d4"},
+  "少选/限制":{bg:"#fee2e2",fg:"#b91c1c",dot:"#ef4444"}
+};
+
+
+let DATA = [];
+let currentCat = "全部";
+
+const tbody = document.getElementById("tbody");
+const chipsEl = document.getElementById("chips");
+const searchEl = document.getElementById("search");
+const countEl = document.getElementById("count");
+const randomBtn = document.getElementById("randomBtn");
+const randomResult = document.getElementById("randomResult");
+const subtitle = document.getElementById("subtitle");
+
+// 简单 CSV 解析：支持引号包裹字段和转义双引号
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1); // 去 BOM
+  const rows = [];
+  let row = [], field = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else field += ch;
+    } else {
+      if (ch === '"') inQuotes = true;
+      else if (ch === ',') { row.push(field); field = ""; }
+      else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ""; }
+      else if (ch === '\r') { /* skip */ }
+      else field += ch;
+    }
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim() !== ""));
+}
+
+fetch("foods.csv", { cache: "no-store" })
+  .then(res => {
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.text();
+  })
+  .then(text => {
+    const rows = parseCSV(text);
+    // 去掉表头
+    const header = rows.shift();
+    DATA = rows.map(r => [
+      Number(r[0]) || r[0], r[1] || "", r[2] || "",
+      r[3] || "", r[4] || "", r[5] || ""
+    ]).filter(r => r[3]);
+    subtitle.textContent = `数据来自 减脂餐.csv · 共 ${DATA.length} 项`;
+    initChips();
+    applyFilter();
+  })
+  .catch(err => {
+    console.error(err);
+    tbody.innerHTML = `<tr><td colspan="6" class="msg">
+      加载 CSV 失败：${err.message}<br><br>
+      请确认：<br>
+      1）减脂餐.csv 与 index.html 在同一文件夹<br>
+      2）用本地服务器打开（不要直接双击 file://）<br>
+      3）在终端运行：<code>python -m http.server 8000</code>，再访问 http://localhost:8000
+    </td></tr>`;
+    countEl.textContent = "加载失败";
+  });
+
+function initChips() {
+  const cats = ["全部", ...new Set(DATA.map(d => d[1]))];
+  chipsEl.innerHTML = cats.map(c => {
+    const color = c === "全部" ? "#2d6a4f" : (CAT_COLORS[c]?.dot || "#999");
+    const n = c === "全部" ? DATA.length : DATA.filter(d => d[1] === c).length;
+    return `<button class="chip ${c === "全部" ? "active" : ""}" data-cat="${c}">
+      <span class="dot" style="background:${color}"></span>${c}
+      <span class="chip-count">${n}</span>
+    </button>`;
+  }).join("");
+
+  chipsEl.addEventListener("click", e => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    currentCat = btn.dataset.cat;
+    [...chipsEl.children].forEach(b => b.classList.toggle("active", b === btn));
+    applyFilter();
+  });
+}
+
+searchEl.addEventListener("input", applyFilter);
+
+function applyFilter() {
+  const q = searchEl.value.trim().toLowerCase();
+  const list = DATA.filter(d => {
+    const catOk = currentCat === "全部" || d[1] === currentCat;
+    const qOk = !q || d.slice(1).join(" ").toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+  render(list);
+  countEl.textContent = `共 ${DATA.length} 项，当前显示 ${list.length} 项`;
+}
+
+function render(list) {
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="6" class="msg">没有找到匹配的食物，换个关键词试试</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(d => {
+    const c = CAT_COLORS[d[1]] || { bg:"#eee", fg:"#333" };
+    return `<tr>
+      <td class="num">${d[0]}</td>
+      <td><span class="pill" style="background:${c.bg};color:${c.fg}">${d[1]}</span></td>
+      <td class="sub">${d[2]}</td>
+      <td class="food">${d[3]}</td>
+      <td>${d[4]}</td>
+      <td class="portion">${d[5]}</td>
+    </tr>`;
+  }).join("");
+}
+
+randomBtn.addEventListener("click", () => {
+  if (!DATA.length) return;
+  const pick = cat => {
+    const pool = DATA.filter(d => d[1] === cat && d[3] !== "无糖蛋白粉");
+    return pool[Math.floor(Math.random() * pool.length)];
+  };
+  const p = pick("蛋白质");
+  const s = pick("主食");
+  const v1 = pick("蔬菜");
+  let v2 = pick("蔬菜"), tries = 0;
+  while (v2[3] === v1[3] && tries < 30) { v2 = pick("蔬菜"); tries++; }
+
+  randomResult.innerHTML = `
+    <div class="random-title">🎯 今日随机搭配</div>
+    <div class="random-grid">
+      <div class="random-item">
+        <span class="pill" style="background:#e0edff;color:#1d4ed8;align-self:flex-start">蛋白质</span>
+        <b>${p[3]}</b><small>${p[5]}</small>
+      </div>
+      <div class="random-item">
+        <span class="pill" style="background:#fff1e0;color:#b45309;align-self:flex-start">主食</span>
+        <b>${s[3]}</b><small>${s[5]}</small>
+      </div>
+      <div class="random-item">
+        <span class="pill" style="background:#e3f6e8;color:#15803d;align-self:flex-start">蔬菜</span>
+        <b>${v1[3]}</b><small>${v1[5]}</small>
+      </div>
+      <div class="random-item">
+        <span class="pill" style="background:#e3f6e8;color:#15803d;align-self:flex-start">蔬菜</span>
+        <b>${v2[3]}</b><small>${v2[5]}</small>
+      </div>
+    </div>
+    <div class="random-tip">搭配公式：1/2 蔬菜 + 1/4 蛋白质 + 1/4 主食 · 少油少盐少糖</div>
+  `;
+  randomResult.classList.add("show");
+});
+</script>
+</body>
+</html>
